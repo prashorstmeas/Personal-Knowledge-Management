@@ -24,6 +24,7 @@ export default function NoteView({
   const [mode, setMode] = useState<'preview' | 'edit'>(note.content ? 'preview' : 'edit');
   const [saveState, setSaveState] = useState<SaveState>('saved');
   const [error, setError] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
   const saveTimer = useRef<ReturnType<typeof setTimeout>>();
 
   useEffect(() => {
@@ -32,6 +33,7 @@ export default function NoteView({
     setMode(note.content ? 'preview' : 'edit');
     setSaveState('saved');
     setError(null);
+    setNotice(null);
   }, [note.id]);
 
   const persist = useCallback(
@@ -66,7 +68,12 @@ export default function NoteView({
       return;
     }
     try {
-      const { id } = await saveNote(note.id, { title: next });
+      const { id, relinked } = await saveNote(note.id, { title: next });
+      if (relinked && relinked > 0) {
+        setError(null);
+        setNotice(`Renamed — rewrote links in ${relinked} note${relinked > 1 ? 's' : ''}.`);
+        setTimeout(() => setNotice(null), 4000);
+      }
       onRenamed(note.id, id);
     } catch (e) {
       setError((e as Error).message);
@@ -106,6 +113,7 @@ export default function NoteView({
       </header>
 
       {error && <div className="error-bar">{error}</div>}
+      {notice && <div className="notice-bar">{notice}</div>}
 
       <div className="note-body">
         {mode === 'edit' ? (

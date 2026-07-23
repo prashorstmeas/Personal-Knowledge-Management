@@ -38,7 +38,10 @@ export const createNote = (title: string, content = ''): Promise<{ id: string }>
     body: JSON.stringify({ title, content }),
   }).then((r) => json(r));
 
-export const saveNote = (id: string, body: { content?: string; title?: string }): Promise<{ id: string }> =>
+export const saveNote = (
+  id: string,
+  body: { content?: string; title?: string },
+): Promise<{ id: string; relinked?: number }> =>
   fetch(`/api/notes/${encodeURIComponent(id)}`, {
     method: 'PUT',
     headers: { 'Content-Type': 'application/json' },
@@ -47,3 +50,37 @@ export const saveNote = (id: string, body: { content?: string; title?: string })
 
 export const deleteNote = (id: string): Promise<void> =>
   fetch(`/api/notes/${encodeURIComponent(id)}`, { method: 'DELETE' }).then((r) => json(r));
+
+export interface SearchHit {
+  id: string;
+  title: string;
+  titleHit: boolean;
+  bodyHits: number;
+  snippet: string;
+}
+
+export const searchNotes = (q: string): Promise<SearchHit[]> =>
+  fetch(`/api/search?q=${encodeURIComponent(q)}`).then((r) => json(r));
+
+export interface GraphData {
+  nodes: { id: string; title: string; degree: number }[];
+  edges: { source: string; target: string }[];
+}
+
+export const getGraph = (): Promise<GraphData> => fetch('/api/graph').then((r) => json(r));
+
+export interface TagInfo {
+  tag: string;
+  count: number;
+  notes: { id: string; title: string }[];
+}
+
+export const getTags = (): Promise<TagInfo[]> => fetch('/api/tags').then((r) => json(r));
+
+export interface Health {
+  total: number;
+  orphans: { id: string; title: string }[];
+  unresolved: { target: string; from: { id: string; title: string }[] }[];
+}
+
+export const getHealth = (): Promise<Health> => fetch('/api/health').then((r) => json(r));

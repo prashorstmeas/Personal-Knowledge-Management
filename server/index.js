@@ -34,6 +34,34 @@ app.post(
 );
 
 app.get(
+  '/api/search',
+  wrap(async (req, res) => {
+    res.json(await store.searchNotes(String(req.query.q ?? '')));
+  }),
+);
+
+app.get(
+  '/api/graph',
+  wrap(async (_req, res) => {
+    res.json(await store.graph());
+  }),
+);
+
+app.get(
+  '/api/tags',
+  wrap(async (_req, res) => {
+    res.json(await store.allTags());
+  }),
+);
+
+app.get(
+  '/api/health',
+  wrap(async (_req, res) => {
+    res.json(await store.health());
+  }),
+);
+
+app.get(
   '/api/notes/:id',
   wrap(async (req, res) => {
     const id = req.params.id;
@@ -68,7 +96,9 @@ app.put(
         return res.status(409).json({ error: `A note named "${newId}" already exists` });
       }
       await store.renameNote(id, newId);
+      const relinked = await store.rewriteLinks(id, newId);
       id = newId;
+      return res.json({ id, title: id, relinked });
     }
     res.json({ id, title: id });
   }),
