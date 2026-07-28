@@ -7,7 +7,13 @@
     "dev": "concurrently -n api,web -c blue,green \"node server/index.js\" \"vite\"",
     "build": "vite build",
     "typecheck": "tsc --noEmit",
+    "test": "node --test \"test/**/*.test.js\"",
+    "lint:wiki": "node scripts/lint-wiki.js",
+    "check": "npm run typecheck && npm test && npm run lint:wiki",
     "start": "node server/index.js"
+  },
+  "engines": {
+    "node": ">=22.18"
   },
   "dependencies": {
     "express": "^4.21.2",

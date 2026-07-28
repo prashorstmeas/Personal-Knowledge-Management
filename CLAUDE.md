@@ -25,7 +25,7 @@ This repo is two things:
 2. Synthesize an answer citing wiki pages with `[[links]]`.
 3. If the answer is durable (a comparison, an analysis, a discovered connection), file it back into the wiki as a new page and index it.
 
-**Lint** (periodic health check): look for contradictions between pages, stale claims superseded by newer sources, orphan pages with no inbound links, concepts mentioned often but lacking their own page, and missing cross-references. Report findings; fix with the human's direction.
+**Lint** (periodic health check): run `npm run lint:wiki` for the structural checks — broken links, heading/filename mismatches, pages missing from `Index.md`, orphan pages. Then read for what a script can't see: contradictions between pages, stale claims superseded by newer sources, concepts mentioned often but lacking their own page, and missing cross-references. Report findings; fix with the human's direction.
 
 ## Conventions
 
@@ -37,4 +37,5 @@ This repo is two things:
 ## App constraints that affect the wiki
 
 - Notes live flat in `notes/` — the server does not scan subdirectories.
-- Renaming a note does **not** rewrite `[[links]]` pointing at the old title; update inbound links manually after a rename.
+- Renaming a note **through the app** rewrites inbound `[[links]]` automatically. Renaming a file on disk does not — update inbound links yourself, then run `npm run lint:wiki`.
+- Deleting a note leaves inbound links dangling; re-point or remove them.

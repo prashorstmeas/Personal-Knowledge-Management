@@ -25,3 +25,7 @@ Researcher agent filed 3 sources (RAG failure points, MemGPT, Anthropic context 
 ## [2026-07-07] lint | post-batch integration pass
 
 Checked all `[[links]]` against filenames: every target resolves; no orphan pages. Remaining unresolved targets are deliberate syntax illustrations in code spans plus the [[Welcome]] demo link `[[Someday Projects]]`. Rebuilt [[Index]] with category sections (methods, tools & history, LLMs, people, sources).
+
+## [2026-07-28] lint | automated structural pass
+
+Lint is now a script (`npm run lint:wiki`) rather than a manual read-through: it checks every `[[link]]` against the filenames, every `# Title` against its filename, and every page against [[Index]], and warns about orphans. Two findings, both fixed: [[Welcome]] opened with "# Welcome to your knowledge base" instead of its filename, and the deliberate dangling demo link in [[Bidirectional Links]] — previously recorded as living in [[Welcome]] — is now declared in-page with a `lint-ignore-link` marker so it stays a live demo without tripping the check. Links from [[Index]] and [[Log]] no longer count as inbound for orphan detection, since both reference everything by construction. All 23 pages pass clean.

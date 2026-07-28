@@ -1,4 +1,4 @@
-# Welcome to your knowledge base
+# Welcome
 
 Every note here is a plain markdown file in the `notes/` folder — no lock-in, and the folder works as an Obsidian vault too.
 
