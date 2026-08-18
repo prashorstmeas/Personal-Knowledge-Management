@@ -1,3 +1,25 @@
+---
+type: concept
+title: Folgezettel
+description: the branching note-ID scheme and fixed addresses as the enabling constraint
+tags:
+  - note-taking
+  - method
+sources:
+  - id: luhmann-communicating-with-slip-boxes
+    title: Communicating with Slip Boxes
+    resource: https://luhmann.surge.sh/communicating-with-slip-boxes
+  - id: schmidt-luhmanns-card-index-fabrication-of-serendipity
+    title: "Niklas Luhmann's Card Index: The Fabrication of Serendipity"
+    resource: https://sociologica.unibo.it/article/view/8350
+  - id: zettelkasten-de-introduction
+    title: Introduction to the Zettelkasten Method
+    resource: https://zettelkasten.de/introduction/
+generated:
+  by: process:llm-wiki-ingest
+  at: 2026-07-07T00:00:00Z
+---
+
 # Folgezettel
 
 *Folgezettel* ("follow-up slip") is the name the [[Zettelkasten]] community gives to [[Niklas Luhmann]]'s branching note-ID scheme: every card gets a permanent alphanumeric address that encodes where it was *inserted*, so a train of thought can grow indefinitely between any two existing cards.

@@ -1,3 +1,19 @@
+---
+type: concept
+title: Tools for Thought
+description: "the framing: Bush/Engelbart/Kay lineage, the 2019 Matuschak–Nielsen reframing"
+tags:
+  - history
+  - tools
+sources:
+  - id: matuschak-nielsen-tools-for-thought
+    title: How can we develop transformative tools for thought?
+    resource: https://numinous.productions/ttft/
+generated:
+  by: process:llm-wiki-ingest
+  at: 2026-07-07T00:00:00Z
+---
+
 # Tools for Thought
 
 "Tools for thought" names both an old dream and a 2019–2024 movement: the idea that media and software can *expand what humans are able to think*, the way writing and mathematical notation did. The phrase traces back through Howard Rheingold's 1985 book to the computing pioneers — Doug Engelbart (augmenting human intellect, the [[Memex]] lineage via Vannevar Bush), and Alan Kay, who argued for building not individual tools but whole *mediums* for thought: immersive contexts whose expressive range emerges from well-chosen primitive objects and actions (per `raw/matuschak-nielsen-tools-for-thought.md`).

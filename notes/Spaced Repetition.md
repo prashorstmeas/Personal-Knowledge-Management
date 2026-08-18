@@ -1,3 +1,22 @@
+---
+type: concept
+title: Spaced Repetition
+description: Ebbinghaus to Anki to the mnemonic medium; memory as a tool for thought
+tags:
+  - memory
+  - method
+sources:
+  - id: matuschak-nielsen-tools-for-thought
+    title: How can we develop transformative tools for thought?
+    resource: https://numinous.productions/ttft/
+  - id: nielsen-augmenting-long-term-memory
+    title: Augmenting Long-term Memory (Michael Nielsen)
+    resource: https://augmentingcognition.com/ltm.html
+generated:
+  by: process:llm-wiki-ingest
+  at: 2026-07-07T00:00:00Z
+---
+
 # Spaced Repetition
 
 Spaced repetition is review scheduling built on the Ebbinghaus forgetting curve (1885): memory decays exponentially, but each successful recall flattens the curve, so reviews can be spaced at expanding intervals. Software like Anki automates the scheduling — and, as Michael Nielsen argues in "Augmenting Long-term Memory," this makes memory "a choice rather than chance": you can simply decide to remember something (per `raw/nielsen-augmenting-long-term-memory.md`).

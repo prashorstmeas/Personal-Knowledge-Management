@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Note, saveNote, deleteNote } from './api';
 import Preview from './Preview';
+import MetaBar from './MetaBar';
 
 type SaveState = 'saved' | 'dirty' | 'saving';
 
@@ -25,6 +26,8 @@ export default function NoteView({
   const [saveState, setSaveState] = useState<SaveState>('saved');
   const [error, setError] = useState<string | null>(null);
   const saveTimer = useRef<ReturnType<typeof setTimeout>>();
+  // Text typed but not yet written to disk, or null when everything is saved.
+  const pending = useRef<string | null>(null);
 
   useEffect(() => {
     setContent(note.content);
@@ -36,9 +39,11 @@ export default function NoteView({
 
   const persist = useCallback(
     async (text: string) => {
+      clearTimeout(saveTimer.current);
       setSaveState('saving');
       try {
         await saveNote(note.id, { content: text });
+        if (pending.current === text) pending.current = null;
         setSaveState('saved');
         setError(null);
         onSaved();
@@ -52,12 +57,36 @@ export default function NoteView({
 
   const onEdit = (text: string) => {
     setContent(text);
+    pending.current = text;
     setSaveState('dirty');
     clearTimeout(saveTimer.current);
     saveTimer.current = setTimeout(() => persist(text), 800);
   };
 
-  useEffect(() => () => clearTimeout(saveTimer.current), []);
+  // The view is keyed by note id, so switching notes unmounts it. Flush any
+  // debounced edit on the way out instead of dropping it on the floor.
+  useEffect(
+    () => () => {
+      clearTimeout(saveTimer.current);
+      const unsaved = pending.current;
+      if (unsaved !== null) {
+        pending.current = null;
+        // Nothing left to render an error into, so just leave a trace.
+        saveNote(note.id, { content: unsaved }).catch((e) =>
+          console.warn(`Failed to save "${note.id}" on close:`, e),
+        );
+      }
+    },
+    [note.id],
+  );
+
+  // Last line of defence: the browser asks before discarding unsaved text.
+  useEffect(() => {
+    if (saveState === 'saved') return;
+    const warn = (e: BeforeUnloadEvent) => e.preventDefault();
+    window.addEventListener('beforeunload', warn);
+    return () => window.removeEventListener('beforeunload', warn);
+  }, [saveState]);
 
   const commitRename = async () => {
     const next = title.trim();
@@ -65,6 +94,8 @@ export default function NoteView({
       setTitle(note.id);
       return;
     }
+    // Write pending edits under the current name before the file moves.
+    if (pending.current !== null) await persist(pending.current);
     try {
       const { id } = await saveNote(note.id, { title: next });
       onRenamed(note.id, id);
@@ -76,8 +107,14 @@ export default function NoteView({
 
   const remove = async () => {
     if (!confirm(`Delete "${note.id}"? The markdown file will be removed.`)) return;
-    await deleteNote(note.id);
-    onDeleted(note.id);
+    try {
+      pending.current = null;
+      clearTimeout(saveTimer.current);
+      await deleteNote(note.id);
+      onDeleted(note.id);
+    } catch (e) {
+      setError((e as Error).message);
+    }
   };
 
   return (
@@ -104,6 +141,8 @@ export default function NoteView({
           Delete
         </button>
       </header>
+
+      <MetaBar meta={note.meta} metaError={note.metaError} />
 
       {error && <div className="error-bar">{error}</div>}
 

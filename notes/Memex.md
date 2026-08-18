@@ -1,3 +1,25 @@
+---
+type: concept
+title: Memex
+description: Bush's 1945 device; associative trails as the ancestor of linking
+tags:
+  - history
+  - tools
+sources:
+  - id: bush-as-we-may-think
+    title: As We May Think — Vannevar Bush (The Atlantic Monthly, July 1945)
+    resource: https://www.w3.org/History/1945/vbush/vbush-all.shtml
+  - id: reisman-legacy-of-ted-nelson
+    title: '"As We Will Think" — The Legacy of Ted Nelson, Original Visionary of the Web (Richard Reisman, Medium)'
+    resource: https://rreisman.medium.com/as-we-will-think-the-legacy-of-ted-nelson-original-visionary-of-the-web-f4f69a60bd6
+  - id: wikipedia-history-of-hypertext
+    title: History of hypertext (Wikipedia)
+    resource: https://en.wikipedia.org/wiki/History_of_hypertext
+generated:
+  by: process:llm-wiki-ingest
+  at: 2026-07-07T00:00:00Z
+---
+
 # Memex
 
 The memex is a hypothetical personal knowledge machine proposed by [[Vannevar Bush]] in "As We May Think" (The Atlantic Monthly, July 1945). Per `raw/bush-as-we-may-think.md`: "a device in which an individual stores all his books, records, and communications, and which is mechanized so that it may be consulted with exceeding speed and flexibility. It is an enlarged intimate supplement to his memory."

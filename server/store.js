@@ -1,15 +1,25 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { splitFrontmatter } from './frontmatter.js';
 
-export const NOTES_DIR = process.env.NOTES_DIR
-  ? path.resolve(process.env.NOTES_DIR)
-  : path.join(process.cwd(), 'notes');
+/**
+ * The vault directory. Read from the environment on each call rather than
+ * captured at import time, so tests (and embedders) can point at another vault.
+ */
+export function notesDir() {
+  return process.env.NOTES_DIR
+    ? path.resolve(process.env.NOTES_DIR)
+    : path.join(process.cwd(), 'notes');
+}
 
-// Matches [[Target]], [[Target|label]], [[Target#heading]]
-const LINK_RE = /\[\[([^\][|#]+)(?:#[^\][|]*)?(?:\|[^\][]*)?\]\]/g;
+// Matches [[Target]], [[Target|label]], [[Target#heading]] and captures each part
+// separately so links can be rewritten without losing the heading or label.
+const LINK_RE = /\[\[([^\][|#]+)(#[^\][|]*)?(\|[^\][]*)?\]\]/g;
+
+const eq = (a, b) => a.toLowerCase() === b.toLowerCase();
 
 export async function ensureDir() {
-  await fs.mkdir(NOTES_DIR, { recursive: true });
+  await fs.mkdir(notesDir(), { recursive: true });
 }
 
 export function sanitizeTitle(title) {
@@ -19,26 +29,45 @@ export function sanitizeTitle(title) {
 }
 
 function fileFor(id) {
-  const p = path.join(NOTES_DIR, `${id}.md`);
-  if (path.dirname(p) !== NOTES_DIR) {
+  if (typeof id !== 'string' || id.includes('\0')) {
+    throw Object.assign(new Error('Invalid note id'), { status: 400 });
+  }
+  const dir = notesDir();
+  const p = path.join(dir, `${id}.md`);
+  if (path.dirname(p) !== dir) {
     throw Object.assign(new Error('Invalid note id'), { status: 400 });
   }
   return p;
 }
 
 export async function listNotes() {
-  const files = await fs.readdir(NOTES_DIR);
+  const dir = notesDir();
+  const entries = await fs.readdir(dir, { withFileTypes: true });
   const notes = await Promise.all(
-    files
-      .filter((f) => f.endsWith('.md'))
-      .map(async (f) => {
-        const st = await fs.stat(path.join(NOTES_DIR, f));
-        const id = f.slice(0, -3);
+    entries
+      .filter((e) => e.isFile() && e.name.endsWith('.md'))
+      .map(async (e) => {
+        const st = await fs.stat(path.join(dir, e.name));
+        const id = e.name.slice(0, -3);
         return { id, title: id, mtime: st.mtimeMs };
       }),
   );
   notes.sort((a, b) => b.mtime - a.mtime);
   return notes;
+}
+
+/**
+ * Every note, newest first, with its raw content split into OKF frontmatter
+ * (`data`) and markdown `body`. One directory scan, one read per note.
+ */
+export async function loadAll() {
+  const notes = await listNotes();
+  return Promise.all(
+    notes.map(async (n) => {
+      const content = await readNote(n.id);
+      return { ...n, content, ...splitFrontmatter(content) };
+    }),
+  );
 }
 
 export async function exists(id) {
@@ -52,9 +81,8 @@ export async function exists(id) {
 
 /** Case-insensitive lookup: returns the real id or null. */
 export async function resolveId(title) {
-  const lower = title.toLowerCase();
   const notes = await listNotes();
-  const hit = notes.find((n) => n.id.toLowerCase() === lower);
+  const hit = notes.find((n) => eq(n.id, title));
   return hit ? hit.id : null;
 }
 
@@ -78,24 +106,53 @@ export function extractLinks(content) {
   const targets = [];
   for (const m of content.matchAll(LINK_RE)) {
     const t = m[1].trim();
-    if (t && !targets.some((x) => x.toLowerCase() === t.toLowerCase())) targets.push(t);
+    if (t && !targets.some((x) => eq(x, t))) targets.push(t);
   }
   return targets;
 }
 
+/**
+ * Repoint every `[[oldTitle]]` in `content` at `newTitle`, preserving any
+ * `#heading` and `|label` suffix. Returns the content unchanged if nothing matched.
+ */
+export function rewriteLinks(content, oldTitle, newTitle) {
+  return content.replace(LINK_RE, (raw, target, heading = '', label = '') =>
+    eq(target.trim(), oldTitle) ? `[[${newTitle}${heading}${label}]]` : raw,
+  );
+}
+
+/**
+ * Repoint inbound links across the whole vault after a rename.
+ * Returns the ids of the notes that changed.
+ */
+export async function retargetLinks(oldTitle, newTitle) {
+  const updated = [];
+  for (const n of await loadAll()) {
+    const next = rewriteLinks(n.content, oldTitle, newTitle);
+    if (next !== n.content) {
+      await writeNote(n.id, next);
+      updated.push(n.id);
+    }
+  }
+  return updated;
+}
+
+/** The first line of `content` carrying a link to `target`, for use as a snippet. */
+function firstLinkLine(content, target) {
+  for (const line of content.split('\n')) {
+    if (extractLinks(line).some((t) => eq(t, target))) return line.trim().slice(0, 200);
+  }
+  return '';
+}
+
+/** Notes in `all` whose body links to `id`, with the first matching line as a snippet. */
+export function backlinksIn(all, id) {
+  return all
+    .filter((n) => !eq(n.id, id) && extractLinks(n.body).some((t) => eq(t, id)))
+    .map((n) => ({ id: n.id, title: n.title, snippet: firstLinkLine(n.body, id) }));
+}
+
 /** Notes whose content links to `id`, with the first matching line as a snippet. */
 export async function backlinksFor(id) {
-  const target = id.toLowerCase();
-  const notes = await listNotes();
-  const result = [];
-  for (const n of notes) {
-    if (n.id.toLowerCase() === target) continue;
-    const content = await readNote(n.id);
-    const links = extractLinks(content);
-    if (!links.some((t) => t.toLowerCase() === target)) continue;
-    const line =
-      content.split('\n').find((l) => l.toLowerCase().includes(`[[${target}`)) ?? '';
-    result.push({ id: n.id, title: n.title, snippet: line.trim().slice(0, 200) });
-  }
-  return result;
+  return backlinksIn(await loadAll(), id);
 }

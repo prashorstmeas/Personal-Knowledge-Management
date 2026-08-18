@@ -1,3 +1,19 @@
+---
+type: concept
+title: Roam Research and Obsidian
+description: the 2019–2024 networked note-taking wave and its economics
+tags:
+  - tools
+  - note-taking
+sources:
+  - id: eliason-roam-research
+    title: "Roam Research: Why I Love It and How I Use It (Nat Eliason)"
+    resource: https://www.nateliason.com/blog/roam
+generated:
+  by: process:llm-wiki-ingest
+  at: 2026-07-07T00:00:00Z
+---
+
 # Roam Research and Obsidian
 
 The apps that made networked note-taking — and [[Bidirectional Links]] in particular — mainstream. Roam Research launched in 2019 as "a note-taking tool for networked thought" and raised $9M at a $200M valuation in 2020; Obsidian, by Shida Li and Erica Xu, shipped in March 2020 as "a second brain, for you, forever." Between them they turned ideas from [[Zettelkasten]] practice, the [[Memex]] lineage, and Andy Matuschak's public notes (see [[Evergreen Notes]]) into a product category.

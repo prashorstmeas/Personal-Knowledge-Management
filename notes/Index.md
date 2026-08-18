@@ -1,3 +1,15 @@
+---
+type: index
+title: Index
+description: this catalog
+tags:
+  - meta
+okf_version: "0.2"
+generated:
+  by: process:llm-wiki-ingest
+  at: 2026-07-07T00:00:00Z
+---
+
 # Index
 
 Catalog of every page in this wiki. Updated on each ingest.
@@ -32,6 +44,7 @@ Catalog of every page in this wiki. Updated on each ingest.
 - [[LLM Memory]] — taxonomy of persistent-memory approaches; where the LLM Wiki sits
 - [[Context Engineering]] — attention budgets, just-in-time retrieval; this vault's layout as a context-engineering artifact
 - [[Agentic Knowledge Bases]] — synthesis: the statelessness-to-curation spectrum and open questions
+- [[Open Knowledge Format]] — Google Cloud's markdown+YAML spec for agent-readable knowledge; the format this vault stores its metadata in
 
 ## People
 

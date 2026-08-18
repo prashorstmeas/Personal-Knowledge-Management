@@ -1,3 +1,20 @@
+---
+type: concept
+title: Context Engineering
+description: attention budgets, just-in-time retrieval; this vault's layout as a context-engineering artifact
+tags:
+  - llm
+  - context
+stale_after: 2027-07-07
+sources:
+  - id: anthropic-context-engineering-2025
+    title: Effective context engineering for AI agents (Anthropic engineering blog)
+    resource: https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents
+generated:
+  by: process:llm-wiki-ingest
+  at: 2026-07-07T00:00:00Z
+---
+
 # Context Engineering
 
 **Context engineering** is "the set of strategies for curating and maintaining the optimal set of tokens (information) during LLM inference" — the successor discipline to prompt engineering, per `raw/anthropic-context-engineering-2025.md`. Where prompt engineering writes instructions once, context engineering is iterative: every agent turn re-decides what deserves space in the window. It is the theory under which the [[LLM Wiki]]'s mechanics (index, log, small pages) make sense.

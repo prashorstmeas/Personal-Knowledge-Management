@@ -1,3 +1,25 @@
+---
+type: person
+title: Niklas Luhmann
+description: sociologist behind the Zettelkasten; 90,000 cards, 500+ publications
+tags:
+  - people
+  - note-taking
+sources:
+  - id: luhmann-communicating-with-slip-boxes
+    title: Communicating with Slip Boxes
+    resource: https://luhmann.surge.sh/communicating-with-slip-boxes
+  - id: schmidt-luhmanns-card-index-fabrication-of-serendipity
+    title: "Niklas Luhmann's Card Index: The Fabrication of Serendipity"
+    resource: https://sociologica.unibo.it/article/view/8350
+  - id: zettelkasten-de-introduction
+    title: Introduction to the Zettelkasten Method
+    resource: https://zettelkasten.de/introduction/
+generated:
+  by: process:llm-wiki-ingest
+  at: 2026-07-07T00:00:00Z
+---
+
 # Niklas Luhmann
 
 Niklas Luhmann (1927–1998) was a German sociologist, professor at Bielefeld University from 1968 to 1993, and the central figure behind the modern [[Zettelkasten]] method. He built a universal "grand theory" — sociological systems theory — and credited much of his extraordinary output to a lifelong partnership with his card file (per `raw/schmidt-luhmanns-card-index-fabrication-of-serendipity.md`).

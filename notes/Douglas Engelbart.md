@@ -1,3 +1,22 @@
+---
+type: person
+title: Douglas Engelbart
+description: augmentation framework, NLS, the Mother of All Demos
+tags:
+  - people
+  - history
+sources:
+  - id: engelbart-augmenting-human-intellect
+    title: "Augmenting Human Intellect: A Conceptual Framework — Douglas Engelbart (SRI report, 1962)"
+    resource: https://www.dougengelbart.org/content/view/138
+  - id: wikipedia-history-of-hypertext
+    title: History of hypertext (Wikipedia)
+    resource: https://en.wikipedia.org/wiki/History_of_hypertext
+generated:
+  by: process:llm-wiki-ingest
+  at: 2026-07-07T00:00:00Z
+---
+
 # Douglas Engelbart
 
 Douglas Engelbart (1925–2013) turned [[Vannevar Bush]]'s [[Memex]] dream into working technology. He read "As We May Think" as a Navy radar technician in 1945 and spent his career on one mission: using computers to augment human intellect. Sources: `raw/engelbart-augmenting-human-intellect.md`, `raw/wikipedia-history-of-hypertext.md`.

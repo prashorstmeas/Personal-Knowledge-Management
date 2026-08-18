@@ -1,3 +1,22 @@
+---
+type: concept
+title: Hypertext
+description: Nelson's coinage, the 1945–1995 timeline, what the Web dropped and wikis recovered
+tags:
+  - history
+  - tools
+sources:
+  - id: reisman-legacy-of-ted-nelson
+    title: '"As We Will Think" — The Legacy of Ted Nelson, Original Visionary of the Web (Richard Reisman, Medium)'
+    resource: https://rreisman.medium.com/as-we-will-think-the-legacy-of-ted-nelson-original-visionary-of-the-web-f4f69a60bd6
+  - id: wikipedia-history-of-hypertext
+    title: History of hypertext (Wikipedia)
+    resource: https://en.wikipedia.org/wiki/History_of_hypertext
+generated:
+  by: process:llm-wiki-ingest
+  at: 2026-07-07T00:00:00Z
+---
+
 # Hypertext
 
 Hypertext is non-sequential writing — text as a network of linked pieces rather than a single linear stream. The word was coined by [[Ted Nelson]] around 1963 (first published use 1965), but the idea's canonical origin is [[Vannevar Bush]]'s [[Memex]] and its associative trails (1945). This page tracks the lineage; timeline per `raw/wikipedia-history-of-hypertext.md`.

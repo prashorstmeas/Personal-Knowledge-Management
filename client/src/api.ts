@@ -10,10 +10,32 @@ export interface Backlink {
   snippet: string;
 }
 
+/** OKF frontmatter. Only `type` is required by the spec; the rest is advisory. */
+export interface NoteMetadata {
+  type?: string;
+  title?: string;
+  description?: string;
+  resource?: string;
+  tags?: string[];
+  status?: 'draft' | 'stable' | 'deprecated';
+  stale_after?: string;
+  generated?: { by?: string; at?: string };
+  verified?: { by?: string; at?: string } | { by?: string; at?: string }[];
+  sources?: { id?: string; title?: string; resource?: string; author?: string }[];
+  [key: string]: unknown;
+}
+
 export interface Note {
   id: string;
   title: string;
+  /** The whole file, frontmatter included — this is what the editor edits. */
   content: string;
+  /** Parsed frontmatter, or null when absent or malformed. */
+  meta: NoteMetadata | null;
+  /** Why the frontmatter failed to parse, when it did. */
+  metaError: string | null;
+  /** The markdown after the frontmatter block. */
+  body: string;
   links: { target: string; exists: boolean }[];
   backlinks: Backlink[];
 }
