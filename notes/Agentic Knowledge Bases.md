@@ -1,3 +1,26 @@
+---
+type: synthesis
+title: Agentic Knowledge Bases
+description: "synthesis: the statelessness-to-curation spectrum and open questions"
+tags:
+  - llm
+  - knowledge-management
+stale_after: 2027-07-07
+sources:
+  - id: anthropic-context-engineering-2025
+    title: Effective context engineering for AI agents (Anthropic engineering blog)
+    resource: https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents
+  - id: memgpt-llm-operating-systems-2023
+    title: "MemGPT: Towards LLMs as Operating Systems"
+    resource: https://arxiv.org/abs/2310.08560
+  - id: rag-seven-failure-points-2024
+    title: Seven Failure Points When Engineering a Retrieval Augmented Generation System
+    resource: https://arxiv.org/abs/2401.05856
+generated:
+  by: process:llm-wiki-ingest
+  at: 2026-07-07T00:00:00Z
+---
+
 # Agentic Knowledge Bases
 
 A synthesis page: what changes when the LLM stops being a *reader* of your knowledge base and becomes its *maintainer*. Draws on [[RAG]], [[LLM Memory]], [[Context Engineering]], and [[LLM Wiki]].
@@ -45,4 +68,5 @@ The lineage is older than LLMs: [[Memex]] (1945) imagined a private store where 
 - [[RAG]] — the stateless baseline and its failure points
 - [[LLM Memory]] — the memory-systems view
 - [[Context Engineering]] — why persistent artifacts beat bigger windows
+- [[Open Knowledge Format]] — the interchange format, whose `verified` field answers the provenance question above
 - [[Welcome]] — this vault, as a running experiment in the pattern

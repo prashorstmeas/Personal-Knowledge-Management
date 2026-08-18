@@ -10,6 +10,17 @@ export const escapeHtml = (s: string): string =>
 
 const SAFE_SCHEMES = ['http', 'https', 'mailto', 'tel'];
 
+const FRONTMATTER_RE = /^---[ \t]*\r?\n[\s\S]*?\r?\n---[ \t]*(?:\r?\n)*/;
+
+/**
+ * Removes a leading YAML frontmatter block. The block carries OKF metadata,
+ * which the note header renders as chips — it is never note prose, so it must
+ * not reach the markdown renderer. Only the fence is matched here; parsing the
+ * YAML itself is the server's job.
+ */
+export const stripFrontmatter = (content: string): string =>
+  content.replace(FRONTMATTER_RE, '');
+
 /**
  * Returns the href if it is safe to put in the document, or null if it isn't.
  * Relative and fragment URLs pass through; anything with a scheme must be on
@@ -88,5 +99,5 @@ export function renderMarkdown(content: string, existingIds: Set<string>): strin
       },
     },
   });
-  return marked.parse(content, { async: false });
+  return marked.parse(stripFrontmatter(content), { async: false });
 }

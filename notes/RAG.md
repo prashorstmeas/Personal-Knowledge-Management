@@ -1,3 +1,26 @@
+---
+type: concept
+title: RAG
+description: retrieval-augmented generation, its seven failure points, and where it still wins
+tags:
+  - llm
+  - retrieval
+stale_after: 2027-07-07
+sources:
+  - id: anthropic-context-engineering-2025
+    title: Effective context engineering for AI agents (Anthropic engineering blog)
+    resource: https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents
+  - id: memgpt-llm-operating-systems-2023
+    title: "MemGPT: Towards LLMs as Operating Systems"
+    resource: https://arxiv.org/abs/2310.08560
+  - id: rag-seven-failure-points-2024
+    title: Seven Failure Points When Engineering a Retrieval Augmented Generation System
+    resource: https://arxiv.org/abs/2401.05856
+generated:
+  by: process:llm-wiki-ingest
+  at: 2026-07-07T00:00:00Z
+---
+
 # RAG
 
 **Retrieval-Augmented Generation** — the default architecture for pointing an LLM at a document collection: chunk the documents, embed the chunks, retrieve the most relevant ones at query time, and generate an answer grounded in them. NotebookLM, ChatGPT file uploads, and most "chat with your docs" products work this way. It reduces hallucination and gives source attribution, but it is a *query-time* pattern: the system rediscovers everything from scratch on every question, and nothing accumulates (the critique that motivates the [[LLM Wiki]]).

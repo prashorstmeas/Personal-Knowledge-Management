@@ -1,3 +1,19 @@
+---
+type: concept
+title: LLM Wiki
+description: "the pattern this vault follows: LLM-maintained persistent wiki over immutable raw sources (Karpathy)"
+tags:
+  - llm
+  - knowledge-management
+sources:
+  - id: llm-wiki-karpathy
+    title: LLM Wiki
+    resource: /raw/llm-wiki-karpathy.md
+generated:
+  by: process:llm-wiki-ingest
+  at: 2026-07-07T00:00:00Z
+---
+
 # LLM Wiki
 
 **Source:** `raw/llm-wiki-karpathy.md` — Andrej Karpathy, [gist](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f). Ingested 2026-07-07.
@@ -31,4 +47,4 @@ The division of labor: the human curates sources, directs analysis, and asks que
 
 ## Open threads
 
-- The gist is intentionally abstract — schema conventions here should co-evolve as we learn what works (see [[Ideas]]).
+- The gist is intentionally abstract — schema conventions here should co-evolve as we learn what works (see [[Ideas]]). Partly settled since: [[Open Knowledge Format]] standardises the frontmatter, and this vault now uses it.

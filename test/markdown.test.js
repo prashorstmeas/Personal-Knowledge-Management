@@ -66,3 +66,14 @@ test('renders standard markdown', () => {
   assert.match(render('- one\n- two'), /<li>one<\/li>/);
   assert.match(render('`code`'), /<code>code<\/code>/);
 });
+
+test('frontmatter is metadata, not content, so it is never rendered', () => {
+  const html = render('---\ntype: concept\ntitle: Memex\n---\n\n# Memex\n\nBody.');
+  assert.doesNotMatch(html, /type: concept/);
+  assert.doesNotMatch(html, /<hr>/);
+  assert.match(html, /<h1>Memex<\/h1>/);
+});
+
+test('a horizontal rule in the body still renders', () => {
+  assert.match(render('Above\n\n---\n\nBelow'), /<hr>/);
+});

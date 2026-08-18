@@ -216,3 +216,28 @@ a.wikilink.missing { color: var(--muted); background: #f0efe9; border-bottom: 1p
 .backlinks .snippet { color: var(--muted); margin-left: 10px; font-size: 13px; }
 
 .muted { color: var(--muted); }
+
+/* ---------- OKF metadata ---------- */
+.meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  padding: 8px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.chip {
+  font-size: 11px;
+  line-height: 1.6;
+  padding: 1px 8px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.chip.type { background: var(--accent-soft); color: var(--accent); border-color: transparent; font-weight: 600; }
+.chip.tag { border-style: dashed; }
+.chip.warn { color: var(--danger); border-color: currentColor; }
+.chip.trust.human-reviewed { color: #2e7d4f; border-color: currentColor; }

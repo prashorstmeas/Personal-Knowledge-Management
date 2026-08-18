@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Note, saveNote, deleteNote } from './api';
 import Preview from './Preview';
+import MetaBar from './MetaBar';
 
 type SaveState = 'saved' | 'dirty' | 'saving';
 
@@ -140,6 +141,8 @@ export default function NoteView({
           Delete
         </button>
       </header>
+
+      <MetaBar meta={note.meta} metaError={note.metaError} />
 
       {error && <div className="error-bar">{error}</div>}
 

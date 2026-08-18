@@ -1,3 +1,25 @@
+---
+type: concept
+title: Zettelkasten
+description: "Luhmann's slip-box: fixed placement, dense linking, the \"communication partner\" theory"
+tags:
+  - note-taking
+  - method
+sources:
+  - id: luhmann-communicating-with-slip-boxes
+    title: Communicating with Slip Boxes
+    resource: https://luhmann.surge.sh/communicating-with-slip-boxes
+  - id: schmidt-luhmanns-card-index-fabrication-of-serendipity
+    title: "Niklas Luhmann's Card Index: The Fabrication of Serendipity"
+    resource: https://sociologica.unibo.it/article/view/8350
+  - id: zettelkasten-de-introduction
+    title: Introduction to the Zettelkasten Method
+    resource: https://zettelkasten.de/introduction/
+generated:
+  by: process:llm-wiki-ingest
+  at: 2026-07-07T00:00:00Z
+---
+
 # Zettelkasten
 
 The Zettelkasten ("slip box") is a note-taking method built around a web of small, individually addressable notes connected by links, rather than a hierarchy of topics and folders. Its modern reputation rests on [[Niklas Luhmann]], the sociologist whose two wooden card files grew to roughly 90,000 handwritten slips and supported one of the most prolific publishing careers in social science (per `raw/schmidt-luhmanns-card-index-fabrication-of-serendipity.md`).

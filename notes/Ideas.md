@@ -1,3 +1,15 @@
+---
+type: meta
+title: Ideas
+description: scratchpad for fleeting notes and open questions
+tags:
+  - meta
+  - scratchpad
+generated:
+  by: process:llm-wiki-ingest
+  at: 2026-07-07T00:00:00Z
+---
+
 # Ideas
 
 A scratchpad for whatever comes to mind. See [[Welcome]] for how this knowledge base works.

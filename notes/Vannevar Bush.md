@@ -1,3 +1,28 @@
+---
+type: person
+title: Vannevar Bush
+description: wartime science administrator; author of "As We May Think"
+tags:
+  - people
+  - history
+sources:
+  - id: bush-as-we-may-think
+    title: As We May Think — Vannevar Bush (The Atlantic Monthly, July 1945)
+    resource: https://www.w3.org/History/1945/vbush/vbush-all.shtml
+  - id: engelbart-augmenting-human-intellect
+    title: "Augmenting Human Intellect: A Conceptual Framework — Douglas Engelbart (SRI report, 1962)"
+    resource: https://www.dougengelbart.org/content/view/138
+  - id: reisman-legacy-of-ted-nelson
+    title: '"As We Will Think" — The Legacy of Ted Nelson, Original Visionary of the Web (Richard Reisman, Medium)'
+    resource: https://rreisman.medium.com/as-we-will-think-the-legacy-of-ted-nelson-original-visionary-of-the-web-f4f69a60bd6
+  - id: wikipedia-history-of-hypertext
+    title: History of hypertext (Wikipedia)
+    resource: https://en.wikipedia.org/wiki/History_of_hypertext
+generated:
+  by: process:llm-wiki-ingest
+  at: 2026-07-07T00:00:00Z
+---
+
 # Vannevar Bush
 
 Vannevar Bush (1890–1974) was an American engineer and science administrator: MIT professor, builder of the differential analyzer (a landmark analog computer), and, during World War II, Director of the U.S. Office of Scientific Research and Development — effectively the coordinator of American wartime science, including the Manhattan Project's early phases.

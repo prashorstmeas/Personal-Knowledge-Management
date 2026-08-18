@@ -1,3 +1,23 @@
+---
+type: concept
+title: LLM Memory
+description: taxonomy of persistent-memory approaches; where the LLM Wiki sits
+tags:
+  - llm
+  - memory
+stale_after: 2027-07-07
+sources:
+  - id: anthropic-context-engineering-2025
+    title: Effective context engineering for AI agents (Anthropic engineering blog)
+    resource: https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents
+  - id: memgpt-llm-operating-systems-2023
+    title: "MemGPT: Towards LLMs as Operating Systems"
+    resource: https://arxiv.org/abs/2310.08560
+generated:
+  by: process:llm-wiki-ingest
+  at: 2026-07-07T00:00:00Z
+---
+
 # LLM Memory
 
 LLMs are stateless: everything they "know" beyond their weights must fit in a finite context window, and it vanishes when the session ends. Every approach to persistent LLM knowledge is some answer to the question *where does information live when it's not in context, and who decides what comes back in?* This page maps the main answers and locates the [[LLM Wiki]] among them.

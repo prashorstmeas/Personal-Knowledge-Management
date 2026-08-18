@@ -1,3 +1,15 @@
+---
+type: concept
+title: Bidirectional Links
+description: two-way wiki links, the core mechanic of the vault
+tags:
+  - note-taking
+  - vault
+generated:
+  by: process:llm-wiki-ingest
+  at: 2026-07-07T00:00:00Z
+---
+
 # Bidirectional Links
 
 A link in most tools points one way. Here, every `[[link]]` is tracked in both directions:

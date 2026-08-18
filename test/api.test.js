@@ -170,3 +170,49 @@ test('listing returns notes newest first', async () => {
   const list = await (await api('GET', '/api/notes')).json();
   assert.deepEqual(list.map((n) => n.id), ['Newer', 'Older']);
 });
+
+test('reading a note returns its parsed OKF frontmatter and body', async () => {
+  await seed('Memex', '---\ntype: concept\ntitle: Memex\ntags: [history]\n---\n\n# Memex\n\nSee [[Nothing]].');
+
+  const body = await (await api('GET', '/api/notes/Memex')).json();
+
+  assert.deepEqual(body.meta, { type: 'concept', title: 'Memex', tags: ['history'] });
+  assert.equal(body.metaError, null);
+  assert.equal(body.body, '# Memex\n\nSee [[Nothing]].');
+  // `content` stays whole so the editor round-trips the file.
+  assert.match(body.content, /^---\ntype: concept/);
+});
+
+test('a note without frontmatter reports null metadata', async () => {
+  await seed('Plain', '# Plain\n\nNo metadata here.');
+
+  const body = await (await api('GET', '/api/notes/Plain')).json();
+
+  assert.equal(body.meta, null);
+  assert.equal(body.metaError, null);
+  assert.equal(body.body, '# Plain\n\nNo metadata here.');
+});
+
+test('unparseable frontmatter is reported rather than failing the request', async () => {
+  await seed('Broken', '---\ntype: [oops\n---\n\n# Broken');
+
+  const res = await api('GET', '/api/notes/Broken');
+
+  assert.equal(res.status, 200);
+  const body = await res.json();
+  assert.equal(body.meta, null);
+  assert.match(body.metaError, /./);
+  assert.equal(body.body, '# Broken');
+});
+
+test('links and backlinks come from the body, not the metadata', async () => {
+  await seed('Memex', '---\ntype: concept\ndescription: mentions [[Hypertext]] in metadata\n---\n\n# Memex');
+  await seed('Hypertext', '---\ntype: concept\n---\n\n# Hypertext\n\nSee [[Memex]].');
+
+  const memex = await (await api('GET', '/api/notes/Memex')).json();
+  assert.deepEqual(memex.links, []);
+  assert.equal(memex.backlinks.length, 1);
+
+  const hypertext = await (await api('GET', '/api/notes/Hypertext')).json();
+  assert.deepEqual(hypertext.backlinks, []);
+});

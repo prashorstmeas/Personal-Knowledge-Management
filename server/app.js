@@ -56,8 +56,14 @@ export function createApp() {
         id: note.id,
         title: note.title,
         content: note.content,
+        // OKF frontmatter, and the body with the block removed. `meta` is null
+        // when a note has no frontmatter or its frontmatter does not parse;
+        // `metaError` says which.
+        meta: note.data,
+        metaError: note.error,
+        body: note.body,
         links: store
-          .extractLinks(note.content)
+          .extractLinks(note.body)
           .map((t) => ({ target: t, exists: existing.has(t.toLowerCase()) })),
         backlinks: store.backlinksIn(all, note.id),
       });

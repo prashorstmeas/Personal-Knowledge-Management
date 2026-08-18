@@ -27,5 +27,8 @@ jobs:
       - name: Lint the wiki
         run: npm run lint:wiki
 
+      - name: Export the OKF bundle
+        run: npm run export:okf
+
       - name: Build
         run: npm run build

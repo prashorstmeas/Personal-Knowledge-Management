@@ -1,3 +1,25 @@
+---
+type: concept
+title: Atomic Notes
+description: why note size must match the unit of linking
+tags:
+  - note-taking
+  - method
+sources:
+  - id: luhmann-communicating-with-slip-boxes
+    title: Communicating with Slip Boxes
+    resource: https://luhmann.surge.sh/communicating-with-slip-boxes
+  - id: schmidt-luhmanns-card-index-fabrication-of-serendipity
+    title: "Niklas Luhmann's Card Index: The Fabrication of Serendipity"
+    resource: https://sociologica.unibo.it/article/view/8350
+  - id: zettelkasten-de-introduction
+    title: Introduction to the Zettelkasten Method
+    resource: https://zettelkasten.de/introduction/
+generated:
+  by: process:llm-wiki-ingest
+  at: 2026-07-07T00:00:00Z
+---
+
 # Atomic Notes
 
 The **principle of atomicity**: aim for one knowledge building block — one thought — per note. It is one of the three defining traits of a [[Zettelkasten]] (hypertextual, atomic, personal), per `raw/zettelkasten-de-introduction.md`, which frames it as "a guiding compass, not a rigid law."

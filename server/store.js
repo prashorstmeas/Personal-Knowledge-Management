@@ -1,5 +1,6 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { splitFrontmatter } from './frontmatter.js';
 
 /**
  * The vault directory. Read from the environment on each call rather than
@@ -55,10 +56,18 @@ export async function listNotes() {
   return notes;
 }
 
-/** Every note with its content, newest first. One directory scan, one read per note. */
+/**
+ * Every note, newest first, with its raw content split into OKF frontmatter
+ * (`data`) and markdown `body`. One directory scan, one read per note.
+ */
 export async function loadAll() {
   const notes = await listNotes();
-  return Promise.all(notes.map(async (n) => ({ ...n, content: await readNote(n.id) })));
+  return Promise.all(
+    notes.map(async (n) => {
+      const content = await readNote(n.id);
+      return { ...n, content, ...splitFrontmatter(content) };
+    }),
+  );
 }
 
 export async function exists(id) {
@@ -136,11 +145,11 @@ function firstLinkLine(content, target) {
   return '';
 }
 
-/** Notes in `all` whose content links to `id`, with the first matching line as a snippet. */
+/** Notes in `all` whose body links to `id`, with the first matching line as a snippet. */
 export function backlinksIn(all, id) {
   return all
-    .filter((n) => !eq(n.id, id) && extractLinks(n.content).some((t) => eq(t, id)))
-    .map((n) => ({ id: n.id, title: n.title, snippet: firstLinkLine(n.content, id) }));
+    .filter((n) => !eq(n.id, id) && extractLinks(n.body).some((t) => eq(t, id)))
+    .map((n) => ({ id: n.id, title: n.title, snippet: firstLinkLine(n.body, id) }));
 }
 
 /** Notes whose content links to `id`, with the first matching line as a snippet. */

@@ -1,3 +1,19 @@
+---
+type: concept
+title: Evergreen Notes
+description: Matuschak's notes written to accumulate across projects; five principles
+tags:
+  - note-taking
+  - method
+sources:
+  - id: matuschak-evergreen-notes
+    title: Evergreen notes (Andy Matuschak's working notes)
+    resource: https://notes.andymatuschak.org/Evergreen_notes
+generated:
+  by: process:llm-wiki-ingest
+  at: 2026-07-07T00:00:00Z
+---
+
 # Evergreen Notes
 
 Andy Matuschak's name for notes "written and organized to evolve, contribute, and accumulate over time, across projects" (per `raw/matuschak-evergreen-notes.md`). The contrast is with how most people treat notes — as a storage bucket or scratch space that is written once and never developed. His slogan: "'Better note-taking' misses the point; what matters is 'better thinking.'"

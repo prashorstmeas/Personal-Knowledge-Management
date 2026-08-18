@@ -1,3 +1,22 @@
+---
+type: person
+title: Ted Nelson
+description: coined "hypertext"; Project Xanadu and the critique of the Web
+tags:
+  - people
+  - history
+sources:
+  - id: reisman-legacy-of-ted-nelson
+    title: '"As We Will Think" — The Legacy of Ted Nelson, Original Visionary of the Web (Richard Reisman, Medium)'
+    resource: https://rreisman.medium.com/as-we-will-think-the-legacy-of-ted-nelson-original-visionary-of-the-web-f4f69a60bd6
+  - id: wikipedia-history-of-hypertext
+    title: History of hypertext (Wikipedia)
+    resource: https://en.wikipedia.org/wiki/History_of_hypertext
+generated:
+  by: process:llm-wiki-ingest
+  at: 2026-07-07T00:00:00Z
+---
+
 # Ted Nelson
 
 Theodor Holm Nelson (b. 1937) is the philosopher-provocateur of [[Hypertext]]: he coined the word (developed 1963–65, first published 1965), along with "hypermedia" and "transclusion", and spent six decades pursuing Project Xanadu, the road not taken by the Web. Sources: `raw/reisman-legacy-of-ted-nelson.md`, `raw/wikipedia-history-of-hypertext.md`.

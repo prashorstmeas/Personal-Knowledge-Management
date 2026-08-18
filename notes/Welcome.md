@@ -1,3 +1,15 @@
+---
+type: meta
+title: Welcome
+description: how this knowledge base and its app work
+tags:
+  - meta
+  - vault
+generated:
+  by: process:llm-wiki-ingest
+  at: 2026-07-07T00:00:00Z
+---
+
 # Welcome
 
 Every note here is a plain markdown file in the `notes/` folder — no lock-in, and the folder works as an Obsidian vault too.
