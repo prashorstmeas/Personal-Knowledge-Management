@@ -1,5 +1,9 @@
 # Personal Knowledge Management
 
+[![CI](https://github.com/prashorstmeas/Personal-Knowledge-Management/actions/workflows/ci.yml/badge.svg)](https://github.com/prashorstmeas/Personal-Knowledge-Management/actions/workflows/ci.yml)
+
+**Author:** Prashorst (Eric) Meas
+
 A local-first knowledge base with **bidirectional links**. Notes are plain markdown files in `notes/` — the folder doubles as an Obsidian-compatible vault — with a web UI for editing, linking, and browsing backlinks.
 
 ## Features
